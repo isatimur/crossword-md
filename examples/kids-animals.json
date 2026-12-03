@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/crossword-md/main/schema/crossword-md.schema.json",
+  "mode": "wordsearch",
+  "kicker": "Rainy day fun",
+  "title": "Animal Word Search",
+  "intro": "Can you find all twelve animals? Look across, down and on the slant.",
+  "words": [
+    { "word": "OTTER" },
+    { "word": "PANDA" },
+    { "word": "TIGER" },
+    { "word": "ZEBRA" },
+    { "word": "KOALA" },
+    { "word": "LLAMA" },
+    { "word": "EAGLE" },
+    { "word": "SHARK" },
+    { "word": "MOOSE" },
+    { "word": "GECKO" },
+    { "word": "LEMUR" },
+    { "word": "ROBIN" }
+  ],
+  "directions": ["right", "down", "down-right"],
+  "seed": 3,
+  "footer": "Colour each animal when you find it!",
+  "theme": "crayon",
+  "paper": "a4",
+  "lang": "en"
+}

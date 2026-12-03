@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/crossword-md/main/schema/crossword-md.schema.json",
+  "mode": "crossword",
+  "kicker": "Maya & Theo · Saturday 6 June",
+  "title": "How Well Do You Know the Couple?",
+  "intro": "Fill in the grid, then find the bride and groom to claim your prize.",
+  "words": [
+    { "word": "BISCUIT", "clue": "Name of the couple's scruffy rescue dog" },
+    { "word": "CELLO", "clue": "The instrument Maya plays on Sunday mornings" },
+    { "word": "TANDEM", "clue": "A bicycle built for two, and Theo's proposal ride" },
+    { "word": "LANTERN", "clue": "Paper light floated on the lake after the question" },
+    { "word": "SUNRISE", "clue": "What the pair watched from the hill on their first date" },
+    { "word": "GARDEN", "clue": "Where tonight's dinner is served, under the fairy lights" },
+    { "word": "PICNIC", "clue": "Their usual date: a blanket, cheese and a flask of tea" },
+    { "word": "TOAST", "clue": "Best man's job, with a raised glass" },
+    { "word": "DANCE", "clue": "The first one is for the newlyweds alone" },
+    { "word": "RIBBON", "clue": "Silk strip tied around each bouquet" },
+    { "word": "BOUQUET", "clue": "Thrown over a shoulder at the end of the night" },
+    { "word": "HONEY", "clue": "Theo's nickname for Maya" },
+    { "word": "VOWS", "clue": "Promises read aloud, some of them in rhyme" }
+  ],
+  "seed": 5,
+  "footer": "With love, from the whole wedding party",
+  "theme": "soiree",
+  "paper": "a4",
+  "lang": "en"
+}

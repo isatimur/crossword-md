@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "crossword-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Turn a list of words and clues into printable crosswords and word searches. Install via /plugin marketplace add isatimur/crossword-md or npx skills add isatimur/crossword-md.",
+  "plugins": [
+    {
+      "name": "crossword-md",
+      "source": "./",
+      "description": "crossword-md skill: words and clues → JSON → validate → theme previews → a printable crossword or word search with an answer key.",
+      "homepage": "https://isatimur.github.io/crossword-md/",
+      "license": "MIT",
+      "keywords": ["crossword", "word-search", "puzzle", "print", "agent-skill"]
+    }
+  ]
+}

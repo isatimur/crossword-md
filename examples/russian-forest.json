@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/crossword-md/main/schema/crossword-md.schema.json",
+  "mode": "wordsearch",
+  "kicker": "Найди слова",
+  "title": "Лесные звери",
+  "intro": "Слова спрятаны слева направо, сверху вниз и по диагонали.",
+  "words": [
+    { "word": "ЛИСА" },
+    { "word": "ВОЛК" },
+    { "word": "МЕДВЕДЬ" },
+    { "word": "ЗАЯЦ" },
+    { "word": "БЕЛКА" },
+    { "word": "ЁЖ" },
+    { "word": "КАБАН" },
+    { "word": "ЛОСЬ" },
+    { "word": "СОВА" },
+    { "word": "БОБЁР" },
+    { "word": "РЫСЬ" },
+    { "word": "БАРСУК" }
+  ],
+  "directions": ["right", "down", "down-right"],
+  "seed": 8,
+  "footer": "Отметь каждое слово карандашом",
+  "theme": "minimal",
+  "paper": "a4",
+  "lang": "ru"
+}

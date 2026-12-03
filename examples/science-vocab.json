@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/crossword-md/main/schema/crossword-md.schema.json",
+  "mode": "crossword",
+  "kicker": "Class 7 Science · Unit 4",
+  "title": "Weather and Water",
+  "intro": "Use this week's vocabulary. Every answer is one word.",
+  "words": [
+    { "word": "EVAPORATION", "clue": "Liquid water turning into vapour as it warms" },
+    { "word": "CONDENSATION", "clue": "Vapour cooling into tiny drops of water" },
+    { "word": "PRECIPITATION", "clue": "Rain, snow, sleet or hail falling to the ground" },
+    { "word": "HUMIDITY", "clue": "The amount of water vapour in the air" },
+    { "word": "ATMOSPHERE", "clue": "The layer of gases around the Earth" },
+    { "word": "GLACIER", "clue": "A slow river of ice" },
+    { "word": "AQUIFER", "clue": "Rock underground that holds water" },
+    { "word": "RUNOFF", "clue": "Rain that flows over land instead of soaking in" },
+    { "word": "DROUGHT", "clue": "A long spell with too little rain" },
+    { "word": "FRONT", "clue": "Where a warm air mass meets a cold one" },
+    { "word": "CLOUD", "clue": "A mass of drops or ice crystals in the sky" },
+    { "word": "TIDE", "clue": "The daily rise and fall of the sea" },
+    { "word": "VAPOUR", "clue": "Water as a gas" }
+  ],
+  "seed": 2,
+  "footer": "Check your answers with the key on the next page",
+  "theme": "minimal",
+  "paper": "a4",
+  "lang": "en"
+}

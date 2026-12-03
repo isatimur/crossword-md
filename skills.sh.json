@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Crossword",
+      "description": "Turn a list of words and clues into printable crosswords and word searches.",
+      "skills": ["crossword-md"]
+    }
+  ]
+}

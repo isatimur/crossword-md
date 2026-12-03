@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crossword social preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&amp;family=DM+Sans:wght@500;700&amp;family=DM+Mono:wght@500&amp;display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body { position: relative; color: #eaedf9; font-family: "DM Sans", system-ui, sans-serif;
+    background:
+      linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px) 0 0 / 56px 56px,
+      linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px) 0 0 / 56px 56px,
+      radial-gradient(760px 480px at 78% 46%, #27387a 0%, transparent 70%), #0e1531; }
+  .copy { position: absolute; left: 72px; top: 0; bottom: 0; width: 600px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+  .tiles { display: flex; gap: 4px; }
+  .tile { width: 44px; height: 44px; display: grid; place-items: center; background: #fff; color: #0c1230; font: 800 26px/1 "Fraunces", Georgia, serif; border-radius: 5px; box-shadow: 0 2px 0 rgba(0,0,0,.3); }
+  .tile.pen { background: #ffc933; color: #2a2100; }
+  h1 { font: 800 62px/1.04 "Fraunces", Georgia, serif; letter-spacing: -.025em; color: #fff; }
+  h1 mark { background: linear-gradient(transparent 62%, rgba(255,201,51,.9) 62% 92%, transparent 92%); color: inherit; }
+  .tags { display: flex; gap: 14px; font: 500 18px/1 "DM Mono", ui-monospace, monospace; color: #a6aed2; }
+  .tags span { border: 2px solid rgba(255,255,255,.25); padding: 9px 13px; border-radius: 6px; }
+  .sheet { position: absolute; width: 292px; border-radius: 3px; box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 30px 60px rgba(0,0,0,.5); }
+  .s1 { left: 690px; top: 120px; transform: rotate(-7deg); }
+  .s2 { left: 960px; top: 48px; transform: rotate(6deg); }
+  .s3 { left: 818px; top: 120px; transform: rotate(-1deg); z-index: 2; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="tiles"><span class="tile">C</span><span class="tile">R</span><span class="tile">O</span><span class="tile">S</span><span class="tile">S</span><span class="tile">W</span><span class="tile">O</span><span class="tile">R</span><span class="tile">D</span><span class="tile pen">M</span><span class="tile pen">D</span></div>
+    <h1>Words and clues in. <mark>Crosswords</mark> and <mark>word searches</mark> out.</h1>
+    <div class="tags"><span>agent skill</span><span>5 themes</span><span>zero-dep CLI</span></div>
+  </div>
+  <img class="sheet s1" src="../../site/shots/wedding-trivia.jpg" alt="">
+  <img class="sheet s2" src="../../site/shots/kids-animals.jpg" alt="">
+  <img class="sheet s3" src="../../site/shots/book-club.jpg" alt="">
+</body>
+</html>

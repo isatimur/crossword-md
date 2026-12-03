@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/crossword-md/main/schema/crossword-md.schema.json",
+  "mode": "crossword",
+  "kicker": "Book club · The Lantern Keeper's Daughter",
+  "title": "The Harbour Crossword",
+  "intro": "Spoilers ahead. Finish the book first, then see how much you remember.",
+  "words": [
+    { "word": "LIGHTHOUSE", "clue": "Tall building where Margot grows up, tending the flame" },
+    { "word": "MARGOT", "clue": "The keeper's daughter, who narrates the story" },
+    { "word": "STORM", "clue": "It wrecks the ferry in chapter three" },
+    { "word": "LEDGER", "clue": "Book of accounts that hides the first clue" },
+    { "word": "HARBOUR", "clue": "Where the fishing boats shelter at night" },
+    { "word": "CIPHER", "clue": "Secret writing found in the margins of old letters" },
+    { "word": "ANCHOR", "clue": "Heavy iron object Margot's father keeps by the door" },
+    { "word": "WIDOW", "clue": "Mrs. Penhallow's sad title, and a suspect" },
+    { "word": "FERRY", "clue": "The boat that crosses to the island each morning" },
+    { "word": "LETTERS", "clue": "Bundle tied with string, kept under a floorboard" },
+    { "word": "SALT", "clue": "It crusts the windows and stings the eyes" },
+    { "word": "ISLAND", "clue": "A small rock off the coast, only reachable at low tide" },
+    { "word": "TIDE", "clue": "It decides when the causeway can be crossed" }
+  ],
+  "seed": 4,
+  "footer": "Next month: bring your own questions",
+  "theme": "gazette",
+  "paper": "letter",
+  "lang": "en"
+}

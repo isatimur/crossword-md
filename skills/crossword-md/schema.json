@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/crossword-md/main/schema/crossword-md.schema.json",
+  "title": "Crossword or word search",
+  "description": "A list of words (and clues) that becomes a printable crossword or word search, plus an answer key.",
+  "type": "object",
+  "required": ["title", "words"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 80, "description": "The headline of the puzzle." },
+    "kicker": { "type": "string", "maxLength": 60, "description": "A short label above the title, such as an event or a class." },
+    "intro": { "type": "string", "maxLength": 200, "description": "One or two sentences under the title, such as how to play." },
+    "mode": { "enum": ["crossword", "wordsearch"], "default": "crossword" },
+    "words": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 60,
+      "description": "The answers. Letters only, 2 to 20 letters (24 in a word search). A crossword needs a clue for each word.",
+      "items": {
+        "oneOf": [
+          { "type": "string", "minLength": 2 },
+          {
+            "type": "object",
+            "required": ["word"],
+            "additionalProperties": false,
+            "properties": {
+              "word": { "type": "string", "minLength": 2, "description": "The answer, letters only (no spaces, digits or hyphens)." },
+              "clue": { "type": "string", "maxLength": 140, "description": "The clue. Required in a crossword; a word search ignores it." }
+            }
+          }
+        ]
+      }
+    },
+    "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295, "default": 1, "description": "Changes the layout. The same words and seed always give the same puzzle." },
+    "size": { "type": "integer", "minimum": 8, "maximum": 30, "description": "Word search only: the grid is size by size. Default: sized from the words." },
+    "directions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["right", "down", "down-right", "up-right", "left", "up", "up-left", "down-left"] },
+      "default": ["right", "down", "down-right"],
+      "description": "Word search only: which ways the words may run. \"right\" follows the reading direction, so on right-to-left pages it points left."
+    },
+    "answers": { "type": "boolean", "default": true, "description": "Print the answer key as page 2." },
+    "footer": { "type": "string", "maxLength": 100, "description": "One line at the bottom of each page." },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Override the words the engine prints. Built in for en, ru, uk, de, es, fr, pt, it, ar and he.",
+      "properties": {
+        "across": { "type": "string", "maxLength": 40 },
+        "down": { "type": "string", "maxLength": 40 },
+        "answers": { "type": "string", "maxLength": 40 },
+        "words": { "type": "string", "maxLength": 40 }
+      }
+    },
+    "theme": { "enum": ["gazette", "crayon", "soiree", "retro", "minimal"], "default": "gazette" },
+    "paper": { "enum": ["a4", "letter"], "default": "a4" },
+    "lang": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "default": "en",
+      "description": "BCP 47 language tag. Arabic, Hebrew, Persian and Urdu set the page and the grid right to left."
+    }
+  }
+}

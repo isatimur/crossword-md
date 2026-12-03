@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/crossword-md/main/schema/crossword-md.schema.json",
+  "mode": "wordsearch",
+  "kicker": "لعبة الكلمات",
+  "title": "ابحث عن الفواكه",
+  "intro": "الكلمات مخبأة من اليمين إلى اليسار ومن الأعلى إلى الأسفل.",
+  "words": [
+    { "word": "تفاح" },
+    { "word": "موز" },
+    { "word": "عنب" },
+    { "word": "برتقال" },
+    { "word": "رمان" },
+    { "word": "تمر" },
+    { "word": "خوخ" },
+    { "word": "كمثرى" },
+    { "word": "مشمش" },
+    { "word": "تين" }
+  ],
+  "directions": ["right", "down"],
+  "size": 10,
+  "seed": 6,
+  "theme": "gazette",
+  "paper": "a4",
+  "lang": "ar"
+}

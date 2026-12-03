@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/crossword-md/main/schema/crossword-md.schema.json",
+  "mode": "wordsearch",
+  "kicker": "Winter party · 20 December",
+  "title": "Holiday Word Search",
+  "intro": "Words run in every direction, even backwards. First to find them all wins the mince pies.",
+  "words": [
+    { "word": "COCOA" },
+    { "word": "MITTENS" },
+    { "word": "SLEIGH" },
+    { "word": "GARLAND" },
+    { "word": "CAROL" },
+    { "word": "TINSEL" },
+    { "word": "CANDLE" },
+    { "word": "WREATH" },
+    { "word": "COOKIE" },
+    { "word": "MISTLETOE" },
+    { "word": "STOCKING" },
+    { "word": "SNOWMAN" },
+    { "word": "LANTERN" },
+    { "word": "FIRESIDE" }
+  ],
+  "directions": ["right", "down", "down-right", "up-right", "left", "up", "up-left", "down-left"],
+  "size": 14,
+  "seed": 11,
+  "footer": "Hosted by the Hartley Street neighbours",
+  "theme": "retro",
+  "paper": "a4",
+  "lang": "en"
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animal Word Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@600;700;800;900&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--page-w:210mm;--page-h:297mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d8d8d3;display:flex;flex-direction:column;align-items:center;gap:32px;padding:32px 16px}
+.sheet{--c:calc(var(--cell)*var(--gs,1));position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  padding:calc(var(--k)*13mm);font-size:calc(var(--k)*var(--scale,1)*9.6pt);line-height:1.32;overflow-wrap:anywhere;
+  box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 36px rgba(0,0,0,.16)}
+.head{flex:none;position:relative;margin-bottom:calc(var(--k)*4mm)}
+.head .kicker,.head .intro{display:block}
+.board{flex:none;margin:auto;position:relative;max-width:100%}
+.grid{display:grid;position:relative;grid-template-columns:repeat(var(--cols),var(--c));grid-auto-rows:var(--c);width:max-content}
+.cell{position:relative;display:flex;align-items:center;justify-content:center;z-index:1}
+.cell .ch{font-style:normal;font-weight:inherit;font-size:calc(var(--c)*.58);line-height:1}
+.cell .num{position:absolute;inset-block-start:calc(var(--c)*.06);inset-inline-start:calc(var(--c)*.1);font-style:normal;font-size:max(calc(var(--c)*.27),5.2pt);line-height:1;font-variant-numeric:lining-nums}
+.mode-crossword .cell .ch{padding-top:calc(var(--c)*.1)}
+.hl{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible;pointer-events:none}
+.hl line{stroke-linecap:round;fill:none}
+.clues{flex:0 1 auto;min-height:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--k)*9mm);align-content:start;margin-top:calc(var(--k)*5mm)}
+.clues h2,.list h2{font-size:1em}
+.clues ul{list-style:none}
+.clues li{display:flex;gap:.55em;align-items:baseline;break-inside:avoid}
+.clues li+li{margin-top:.28em}
+.clues .n{flex:none;min-width:1.7em;text-align:end}
+.clues .len{white-space:nowrap}
+.clues .w{letter-spacing:.06em}
+.list{flex:0 1 auto;min-height:0;overflow:hidden;margin-top:calc(var(--k)*5mm)}
+.words{list-style:none;display:grid;grid-template-columns:repeat(var(--lc),1fr);column-gap:calc(var(--k)*6mm);row-gap:.35em}
+.foot{flex:none;margin-top:calc(var(--k)*4mm)}
+.pv{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pv .frame{overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 28px rgba(0,0,0,.16)}
+.pv .zoom{transform:scale(var(--s));transform-origin:0 0;width:var(--w);height:var(--h)}
+.pv .sheet{box-shadow:none}
+.pv figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.pv figcaption span{color:#5f6368;font-weight:400}
+body.previews{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:40px}
+@media print{
+  html,body{width:var(--page-w)}
+  body{background:none;padding:0;display:block}
+  .sheet{box-shadow:none;height:calc(var(--h) - .4mm);break-after:page}
+  .sheet:last-of-type{break-after:auto}
+}
+
+.theme-crayon{background:#f4faff;color:#23305a;font-family:"Nunito","Trebuchet MS","Noto Sans Arabic","Noto Sans Hebrew",sans-serif;font-weight:700}
+.theme-crayon::before{content:"";position:absolute;inset:calc(var(--k)*5mm);border:calc(var(--k)*1.1mm) dashed #ff8fb1;border-radius:calc(var(--k)*9mm);pointer-events:none}
+.theme-crayon::after{content:"";position:absolute;inset-inline:0;bottom:0;height:calc(var(--k)*3.2mm);background:linear-gradient(90deg,#ff4d85 0 20%,#ffb100 0 40%,#16b58c 0 60%,#3a86ff 0 80%,#8a5cf6 0)}
+.theme-crayon .head{text-align:center;padding-top:calc(var(--k)*2mm)}
+.theme-crayon .kicker{display:inline-block;background:#ffd23f;color:#23305a;font-family:"Fredoka","Nunito",sans-serif;font-weight:600;font-size:1.05em;padding:.28em 1em .22em;border-radius:99em;transform:rotate(-2deg);margin-bottom:calc(var(--k)*2.2mm);box-shadow:0 calc(var(--k)*.6mm) 0 #e0a800}
+.theme-crayon .kicker.tag{background:#16b58c;color:#fff;box-shadow:0 calc(var(--k)*.6mm) 0 #0c8a69}
+.theme-crayon .title{font-family:"Fredoka","Nunito","Trebuchet MS",sans-serif;font-weight:700;font-size:3.5em;line-height:1.06;background:linear-gradient(90deg,#ff4d85,#ff8a1f 24%,#ffb300 40%,#2fc98e 62%,#3a86ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:.04em .1em .1em}
+.theme-crayon .intro{margin-top:calc(var(--k)*1mm);font-weight:700;font-size:1.12em}
+.theme-crayon .board{padding:calc(var(--k)*1.6mm)}
+.theme-crayon .grid{gap:calc(var(--k)*.9mm)}
+.theme-crayon .cell{border-radius:calc(var(--c)*.2)}
+.theme-crayon .cell .ch{font-family:"Fredoka","Nunito",sans-serif;font-weight:600;font-size:calc(var(--c)*.6)}
+.theme-crayon.mode-crossword .cell.let{background:#fff}
+.theme-crayon.mode-crossword .cell .num{color:#23305a;font-family:"Nunito",sans-serif;font-weight:900}
+.theme-crayon.mode-wordsearch .cell:nth-child(5n+1){background:#ffd6e0}
+.theme-crayon.mode-wordsearch .cell:nth-child(5n+2){background:#ffe9b0}
+.theme-crayon.mode-wordsearch .cell:nth-child(5n+3){background:#c9f0e4}
+.theme-crayon.mode-wordsearch .cell:nth-child(5n+4){background:#cfe3ff}
+.theme-crayon.mode-wordsearch .cell:nth-child(5n+5){background:#e6d9ff}
+.theme-crayon.mode-crossword .cell.let:nth-child(5n+1){box-shadow:inset 0 0 0 calc(var(--k)*.7mm) #ff4d85}
+.theme-crayon.mode-crossword .cell.let:nth-child(5n+2){box-shadow:inset 0 0 0 calc(var(--k)*.7mm) #ffb100}
+.theme-crayon.mode-crossword .cell.let:nth-child(5n+3){box-shadow:inset 0 0 0 calc(var(--k)*.7mm) #16b58c}
+.theme-crayon.mode-crossword .cell.let:nth-child(5n+4){box-shadow:inset 0 0 0 calc(var(--k)*.7mm) #3a86ff}
+.theme-crayon.mode-crossword .cell.let:nth-child(5n+5){box-shadow:inset 0 0 0 calc(var(--k)*.7mm) #8a5cf6}
+.theme-crayon.kind-answers .cell:not(.blk):not(.hit) .ch{opacity:.4}
+.theme-crayon .clues h2,.theme-crayon .list h2{display:inline-block;font-family:"Fredoka","Nunito",sans-serif;font-weight:600;font-size:1.28em;padding:.1em .8em .05em;margin-bottom:calc(var(--k)*2.4mm);border-radius:99em;background:#3a86ff;color:#fff}
+.theme-crayon .clues .col+.col h2{background:#ff4d85}
+.theme-crayon .list{text-align:center}
+.theme-crayon .list h2{background:#ff9a1f}
+.theme-crayon .clues li{font-weight:700}
+.theme-crayon .clues .n{font-family:"Fredoka","Nunito",sans-serif;font-weight:600;color:#3a86ff}
+.theme-crayon .clues .col+.col .n{color:#ff4d85}
+.theme-crayon .clues .len{color:#7d88b0;font-weight:700}
+.theme-crayon .words{gap:calc(var(--k)*2mm);justify-items:center}
+.theme-crayon .words li{width:100%;font-family:"Fredoka","Nunito",sans-serif;font-weight:600;font-size:1.22em;letter-spacing:.06em;padding:.12em .3em;border:calc(var(--k)*.6mm) solid #ff4d85;border-radius:99em;background:#fff;text-align:center}
+.theme-crayon .words li:nth-child(5n+1){border-color:#ff4d85;background:#ffd6e0}
+.theme-crayon .words li:nth-child(5n+2){border-color:#ffb100;background:#ffe9b0}
+.theme-crayon .words li:nth-child(5n+3){border-color:#16b58c;background:#c9f0e4}
+.theme-crayon .words li:nth-child(5n+4){border-color:#3a86ff;background:#cfe3ff}
+.theme-crayon .words li:nth-child(5n+5){border-color:#8a5cf6;background:#e6d9ff}
+.theme-crayon .foot{text-align:center;font-weight:800;font-size:.95em;margin-bottom:calc(var(--k)*4mm)}
+.theme-crayon .hl line.hl0{stroke:#ff4d85}
+.theme-crayon .hl line.hl1{stroke:#ffb100}
+.theme-crayon .hl line.hl2{stroke:#16b58c}
+.theme-crayon .hl line.hl3{stroke:#3a86ff}
+.theme-crayon .hl line.hl4{stroke:#8a5cf6}
+.theme-crayon .hl line.hl5{stroke:#ff7a1a}
+.theme-crayon .hl line{stroke-width:0.8;opacity:0.5;mix-blend-mode:multiply}
+
+</style>
+</head>
+<body>
+<section class="sheet theme-crayon mode-wordsearch kind-puzzle" data-kind="puzzle" data-gmin="0.500" style="--w:210mm;--h:297mm;--k:1.0000;--cell:13.000mm">
+<header class="head"><p class="kicker" dir="auto">Rainy day fun</p><h1 class="title" dir="auto">Animal Word Search</h1><p class="intro" dir="auto">Can you find all twelve animals? Look across, down and on the slant.</p></header>
+<div class="board"><div class="grid" style="--cols:12"><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">B</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">U</b></div><div class="cell"><b class="ch">S</b></div><div class="cell"><b class="ch">W</b></div><div class="cell"><b class="ch">Z</b></div><div class="cell"><b class="ch">B</b></div><div class="cell"><b class="ch">I</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">F</b></div><div class="cell"><b class="ch">H</b></div><div class="cell"><b class="ch">F</b></div><div class="cell"><b class="ch">S</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">G</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">D</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">R</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">M</b></div><div class="cell"><b class="ch">U</b></div><div class="cell"><b class="ch">R</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">B</b></div><div class="cell"><b class="ch">B</b></div><div class="cell"><b class="ch">D</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">R</b></div><div class="cell"><b class="ch">M</b></div><div class="cell"><b class="ch">G</b></div><div class="cell"><b class="ch">R</b></div><div class="cell"><b class="ch">O</b></div><div class="cell"><b class="ch">B</b></div><div class="cell"><b class="ch">I</b></div><div class="cell"><b class="ch">N</b></div><div class="cell"><b class="ch">I</b></div><div class="cell"><b class="ch">K</b></div><div class="cell"><b class="ch">R</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">H</b></div><div class="cell"><b class="ch">M</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">C</b></div><div class="cell"><b class="ch">O</b></div><div class="cell"><b class="ch">T</b></div><div class="cell"><b class="ch">K</b></div><div class="cell"><b class="ch">K</b></div><div class="cell"><b class="ch">O</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">O</b></div><div class="cell"><b class="ch">R</b></div><div class="cell"><b class="ch">T</b></div><div class="cell"><b class="ch">R</b></div><div class="cell"><b class="ch">S</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">T</b></div><div class="cell"><b class="ch">I</b></div><div class="cell"><b class="ch">G</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">R</b></div><div class="cell"><b class="ch">M</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">R</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">U</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">M</b></div><div class="cell"><b class="ch">P</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">O</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">Z</b></div><div class="cell"><b class="ch">K</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">K</b></div><div class="cell"><b class="ch">B</b></div><div class="cell"><b class="ch">S</b></div><div class="cell"><b class="ch">H</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">R</b></div><div class="cell"><b class="ch">K</b></div><div class="cell"><b class="ch">C</b></div><div class="cell"><b class="ch">T</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">M</b></div><div class="cell"><b class="ch">G</b></div><div class="cell"><b class="ch">I</b></div><div class="cell"><b class="ch">T</b></div><div class="cell"><b class="ch">P</b></div><div class="cell"><b class="ch">S</b></div><div class="cell"><b class="ch">N</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">K</b></div><div class="cell"><b class="ch">I</b></div><div class="cell"><b class="ch">V</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">R</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">Z</b></div><div class="cell"><b class="ch">U</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">O</b></div><div class="cell"><b class="ch">D</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">O</b></div><div class="cell"><b class="ch">K</b></div><div class="cell"><b class="ch">R</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">U</b></div><div class="cell"><b class="ch">U</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">P</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">G</b></div><div class="cell"><b class="ch">O</b></div><div class="cell"><b class="ch">R</b></div><div class="cell"><b class="ch">K</b></div><div class="cell"><b class="ch">U</b></div><div class="cell"><b class="ch">U</b></div><div class="cell"><b class="ch">T</b></div><div class="cell"><b class="ch">O</b></div><div class="cell"><b class="ch">S</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">O</b></div><div class="cell"><b class="ch">O</b></div></div></div>
+<section class="list fitbox"><h2>Find these words</h2><ul class="words" style="--lc:3"><li dir="auto">EAGLE</li><li dir="auto">GECKO</li><li dir="auto">KOALA</li><li dir="auto">LEMUR</li><li dir="auto">LLAMA</li><li dir="auto">MOOSE</li><li dir="auto">OTTER</li><li dir="auto">PANDA</li><li dir="auto">ROBIN</li><li dir="auto">SHARK</li><li dir="auto">TIGER</li><li dir="auto">ZEBRA</li></ul></section>
+<footer class="foot" dir="auto">Colour each animal when you find it!</footer>
+</section>
+<section class="sheet theme-crayon mode-wordsearch kind-answers" data-kind="answers" data-gmin="0.500" style="--w:210mm;--h:297mm;--k:1.0000;--cell:13.000mm">
+<header class="head"><p class="kicker tag" dir="auto">Answer key</p><h1 class="title" dir="auto">Animal Word Search</h1></header>
+<div class="board"><div class="grid" style="--cols:12"><svg class="hl" viewBox="0 0 12 12" aria-hidden="true"><line class="hl0" x1="3.5" y1="1.5" x2="7.5" y2="1.5"/><line class="hl1" x1="7.5" y1="5.5" x2="11.5" y2="9.5"/><line class="hl2" x1="6.5" y1="4.5" x2="10.5" y2="4.5"/><line class="hl3" x1="1.5" y1="2.5" x2="5.5" y2="2.5"/><line class="hl4" x1="10.5" y1="2.5" x2="10.5" y2="6.5"/><line class="hl5" x1="3.5" y1="2.5" x2="3.5" y2="6.5"/><line class="hl0" x1="3.5" y1="3.5" x2="7.5" y2="7.5"/><line class="hl1" x1="5.5" y1="6.5" x2="9.5" y2="10.5"/><line class="hl2" x1="2.5" y1="3.5" x2="6.5" y2="3.5"/><line class="hl3" x1="4.5" y1="7.5" x2="8.5" y2="7.5"/><line class="hl4" x1="5.5" y1="5.5" x2="9.5" y2="5.5"/><line class="hl5" x1="6.5" y1="0.5" x2="10.5" y2="4.5"/></svg><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">B</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">U</b></div><div class="cell"><b class="ch">S</b></div><div class="cell"><b class="ch">W</b></div><div class="cell hit"><b class="ch">Z</b></div><div class="cell"><b class="ch">B</b></div><div class="cell"><b class="ch">I</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">F</b></div><div class="cell"><b class="ch">H</b></div><div class="cell"><b class="ch">F</b></div><div class="cell"><b class="ch">S</b></div><div class="cell hit"><b class="ch">E</b></div><div class="cell hit"><b class="ch">A</b></div><div class="cell hit"><b class="ch">G</b></div><div class="cell hit"><b class="ch">L</b></div><div class="cell hit"><b class="ch">E</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">D</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">R</b></div><div class="cell hit"><b class="ch">L</b></div><div class="cell hit"><b class="ch">E</b></div><div class="cell hit"><b class="ch">M</b></div><div class="cell hit"><b class="ch">U</b></div><div class="cell hit"><b class="ch">R</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">B</b></div><div class="cell hit"><b class="ch">B</b></div><div class="cell"><b class="ch">D</b></div><div class="cell hit"><b class="ch">L</b></div><div class="cell"><b class="ch">R</b></div><div class="cell"><b class="ch">M</b></div><div class="cell"><b class="ch">G</b></div><div class="cell hit"><b class="ch">R</b></div><div class="cell hit"><b class="ch">O</b></div><div class="cell hit"><b class="ch">B</b></div><div class="cell hit"><b class="ch">I</b></div><div class="cell hit"><b class="ch">N</b></div><div class="cell"><b class="ch">I</b></div><div class="cell"><b class="ch">K</b></div><div class="cell hit"><b class="ch">R</b></div><div class="cell hit"><b class="ch">L</b></div><div class="cell"><b class="ch">H</b></div><div class="cell"><b class="ch">M</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">C</b></div><div class="cell hit"><b class="ch">O</b></div><div class="cell hit"><b class="ch">T</b></div><div class="cell"><b class="ch">K</b></div><div class="cell hit"><b class="ch">K</b></div><div class="cell hit"><b class="ch">O</b></div><div class="cell hit"><b class="ch">A</b></div><div class="cell hit"><b class="ch">L</b></div><div class="cell hit"><b class="ch">A</b></div><div class="cell"><b class="ch">O</b></div><div class="cell"><b class="ch">R</b></div><div class="cell"><b class="ch">T</b></div><div class="cell"><b class="ch">R</b></div><div class="cell hit"><b class="ch">S</b></div><div class="cell"><b class="ch">E</b></div><div class="cell hit"><b class="ch">T</b></div><div class="cell hit"><b class="ch">I</b></div><div class="cell hit"><b class="ch">G</b></div><div class="cell hit"><b class="ch">E</b></div><div class="cell hit"><b class="ch">R</b></div><div class="cell hit"><b class="ch">M</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">R</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">U</b></div><div class="cell hit"><b class="ch">E</b></div><div class="cell"><b class="ch">M</b></div><div class="cell hit"><b class="ch">P</b></div><div class="cell hit"><b class="ch">E</b></div><div class="cell"><b class="ch">E</b></div><div class="cell hit"><b class="ch">E</b></div><div class="cell"><b class="ch">O</b></div><div class="cell hit"><b class="ch">A</b></div><div class="cell"><b class="ch">Z</b></div><div class="cell"><b class="ch">K</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">K</b></div><div class="cell"><b class="ch">B</b></div><div class="cell hit"><b class="ch">S</b></div><div class="cell hit"><b class="ch">H</b></div><div class="cell hit"><b class="ch">A</b></div><div class="cell hit"><b class="ch">R</b></div><div class="cell hit"><b class="ch">K</b></div><div class="cell hit"><b class="ch">C</b></div><div class="cell"><b class="ch">T</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">M</b></div><div class="cell"><b class="ch">G</b></div><div class="cell"><b class="ch">I</b></div><div class="cell"><b class="ch">T</b></div><div class="cell"><b class="ch">P</b></div><div class="cell"><b class="ch">S</b></div><div class="cell hit"><b class="ch">N</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">L</b></div><div class="cell hit"><b class="ch">K</b></div><div class="cell"><b class="ch">I</b></div><div class="cell"><b class="ch">V</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">R</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">Z</b></div><div class="cell"><b class="ch">U</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">O</b></div><div class="cell hit"><b class="ch">D</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">E</b></div><div class="cell hit"><b class="ch">O</b></div><div class="cell"><b class="ch">K</b></div><div class="cell"><b class="ch">R</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">U</b></div><div class="cell"><b class="ch">U</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">P</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">E</b></div><div class="cell hit"><b class="ch">A</b></div><div class="cell"><b class="ch">G</b></div><div class="cell"><b class="ch">O</b></div><div class="cell"><b class="ch">R</b></div><div class="cell"><b class="ch">K</b></div><div class="cell"><b class="ch">U</b></div><div class="cell"><b class="ch">U</b></div><div class="cell"><b class="ch">T</b></div><div class="cell"><b class="ch">O</b></div><div class="cell"><b class="ch">S</b></div><div class="cell"><b class="ch">E</b></div><div class="cell"><b class="ch">L</b></div><div class="cell"><b class="ch">A</b></div><div class="cell"><b class="ch">O</b></div><div class="cell"><b class="ch">O</b></div></div></div>
+<section class="list fitbox"><h2>Find these words</h2><ul class="words" style="--lc:3"><li dir="auto">EAGLE</li><li dir="auto">GECKO</li><li dir="auto">KOALA</li><li dir="auto">LEMUR</li><li dir="auto">LLAMA</li><li dir="auto">MOOSE</li><li dir="auto">OTTER</li><li dir="auto">PANDA</li><li dir="auto">ROBIN</li><li dir="auto">SHARK</li><li dir="auto">TIGER</li><li dir="auto">ZEBRA</li></ul></section>
+<footer class="foot" dir="auto">Colour each animal when you find it!</footer>
+</section>
+<script>(function(){function over(s){var b=s.querySelector('.fitbox');return (b&&b.scrollHeight>b.clientHeight+4)||s.scrollHeight>s.clientHeight+1;}
+function r(x){return Math.round(x*100)/100;}
+function fit(){var bad=0;document.querySelectorAll('.sheet').forEach(function(s){var ok=false,ts=1,tg=1,gmin=Number(s.getAttribute('data-gmin'))||0.7;
+for(var t=1;t>=0.79&&!ok;t=r(t-0.04)){for(var g=1;g>=gmin-0.001;g=r(g-0.02)){s.style.setProperty('--scale',String(t));s.style.setProperty('--gs',String(g));if(!over(s)){ok=true;ts=t;tg=g;break;}}}
+if(!ok){ts=0.8;tg=gmin;s.style.setProperty('--scale',String(ts));s.style.setProperty('--gs',String(tg));bad++;}
+else if(ts===1&&tg===1){for(var u=1.04;u<=1.12;u=r(u+0.04)){s.style.setProperty('--scale',String(u));if(over(s))break;ts=u;}s.style.setProperty('--scale',String(ts));}
+s.setAttribute('data-scale',String(ts));s.setAttribute('data-gs',String(tg));});
+document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

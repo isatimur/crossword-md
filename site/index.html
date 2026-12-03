@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossword · Turn a list of words and clues into printable crosswords and word searches.</title>
+<meta name="description" content="Turn a list of words and clues into printable crosswords and word searches. An open-source agent skill and zero-dependency Node CLI. Five themes, an answer key, any alphabet.">
+<link rel="canonical" href="https://isatimur.github.io/crossword-md/">
+<meta name="theme-color" content="#0e1531">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crossword">
+<meta property="og:description" content="Turn a list of words and clues into printable crosswords and word searches.">
+<meta property="og:url" content="https://isatimur.github.io/crossword-md/">
+<meta property="og:image" content="https://isatimur.github.io/crossword-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Crossword: three printable puzzle pages, a wedding crossword, a book club crossword and a kids word search, on a dark desk.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&amp;family=DM+Sans:wght@400;500;700&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="crossword-md home">
+      <span class="tiles" aria-hidden="true"><span class="tile">C</span><span class="tile">R</span><span class="tile">O</span><span class="tile">S</span><span class="tile">S</span><span class="tile">W</span><span class="tile">O</span><span class="tile">R</span><span class="tile">D</span><span class="tile pen">M</span><span class="tile pen">D</span></span>
+    </a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/crossword-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Open-source agent skill</p>
+        <h1>Turn a list of words and clues into printable <mark>crosswords</mark> and <mark>word searches</mark>.</h1>
+        <p class="lede">Tell your coding agent the words. It lays out the grid, numbers it, and gives you a puzzle page to print and an answer key to keep.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="https://github.com/isatimur/crossword-md">Read the source</a>
+        </div>
+        <p class="one-liner"><code>npx github:isatimur/crossword-md render puzzle.json</code></p>
+      </div>
+      <div class="fan">
+        <a class="f1" href="examples/wedding-trivia-soiree.html"><img src="shots/wedding-trivia.jpg" width="993" height="1404" alt="A wedding trivia crossword in the soiree theme: gold hairlines, a script heading and a gold-framed grid"></a>
+        <a class="f2" href="examples/kids-animals-crayon.html"><img src="shots/kids-animals.jpg" width="993" height="1404" alt="A kids animal word search in the crayon theme: coloured tiles, a rainbow headline and a list of twelve animals"></a>
+        <a class="f3" href="examples/book-club-gazette.html"><img src="shots/book-club.jpg" width="993" height="1404" alt="A book club crossword in the gazette theme: a newspaper masthead, black blocks and Across and Down clues"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="block light" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">Three steps from a word list to a printed page.</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <div class="step-no" aria-hidden="true">1</div>
+          <h3>Tell your agent the words</h3>
+          <p>Say what the puzzle is for. Give it the words, and for a crossword, a clue for each one. The agent writes a small JSON file.</p>
+          <blockquote class="ask">“A crossword for our book club about The Lantern Keeper’s Daughter. Thirteen words, spoilers are fine.”</blockquote>
+        </li>
+        <li>
+          <div class="step-no" aria-hidden="true">2</div>
+          <h3>It checks and builds the grid</h3>
+          <p>Words must be letters only. The engine places them with crossings, numbers the grid, and names any word it could not place. The same seed always gives the same puzzle.</p>
+          <pre><code><span class="p">$</span> npx github:isatimur/crossword-md validate book-club.json
+<span class="d">ok: book-club.json is valid</span>
+<span class="p">$</span> npx github:isatimur/crossword-md render book-club.json
+<span class="d">wrote book-club.html: crossword, 13 of 13 words placed, grid 14x11, seed 4, theme gazette, paper US Letter, 2 pages</span></code></pre>
+        </li>
+        <li>
+          <div class="step-no" aria-hidden="true">3</div>
+          <h3>Print page 1, keep page 2</h3>
+          <p>You get one HTML file. Page 1 is the puzzle with Across and Down clues. Page 2 is the answer key. Print it on A4 or US Letter, or save a PDF.</p>
+          <p style="margin-top:14px">Not happy with the layout? Pick another seed or another theme and render again.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block paper" aria-labelledby="pages-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Two kinds of puzzle</p>
+        <h2 id="pages-title">Every puzzle comes with its answer key.</h2>
+        <p class="section-lede">Both pages below are real engine output. The word search key draws a coloured line through each word.</p>
+      </div>
+      <div class="pairs">
+        <div class="pair">
+          <h3>Crossword</h3>
+          <p>Greedy placement with crossings, tried many times with your seed, so the grid is tight. Clues carry the answer length.</p>
+          <div class="duo">
+            <figure><img src="shots/book-club.jpg" width="993" height="1404" loading="lazy" alt="The book club crossword puzzle page with an empty grid and numbered clues"><figcaption>Page 1 · Puzzle</figcaption></figure>
+            <figure><img src="shots/book-club-key.jpg" width="993" height="1404" loading="lazy" alt="The book club crossword answer key with every letter filled in"><figcaption>Page 2 · Answer key</figcaption></figure>
+          </div>
+        </div>
+        <div class="pair">
+          <h3>Word search</h3>
+          <p>Letters fill the gaps from a seed. You choose the directions, from right and down to all eight, even backwards.</p>
+          <div class="duo">
+            <figure><img src="shots/holiday-party.jpg" width="993" height="1404" loading="lazy" alt="A holiday word search in the retro theme: a grid of letters and a list of fourteen words"><figcaption>Page 1 · Puzzle</figcaption></figure>
+            <figure><img src="shots/holiday-party-key.jpg" width="993" height="1404" loading="lazy" alt="The holiday word search answer key with each found word marked by a coloured line"><figcaption>Page 2 · Answer key</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes" class="block dark" aria-labelledby="themes-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Five themes</p>
+        <h2 id="themes-title">Each theme has its own type and its own mood.</h2>
+        <p class="section-lede">Not a new colour on the same page: a new typeface, grid, header and clue style. Open one to see the page itself.</p>
+      </div>
+      <div class="themes">
+        <figure>
+          <a href="examples/book-club-gazette.html"><img src="shots/book-club.jpg" width="993" height="1404" loading="lazy" alt="Gazette theme: a ruled newspaper masthead, black blocks and serif clues"></a>
+          <figcaption><b>Gazette</b>Newspaper classic. Ruled masthead, black blocks, serif clues.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/kids-animals-crayon.html"><img src="shots/kids-animals.jpg" width="993" height="1404" loading="lazy" alt="Crayon theme: coloured round tiles, a rainbow headline and a dashed frame"></a>
+          <figcaption><b>Crayon</b>Kids activity page. Bright tiles, rainbow headline.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/wedding-trivia-soiree.html"><img src="shots/wedding-trivia.jpg" width="993" height="1404" loading="lazy" alt="Soiree theme: a double gold frame, a script heading and gold hairline cells"></a>
+          <figcaption><b>Soiree</b>Weddings and parties. Gold hairlines, midnight ink.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/holiday-party-retro.html"><img src="shots/holiday-party.jpg" width="993" height="1404" loading="lazy" alt="Retro theme: a plum header with three stripes, a slab-serif headline and a thick teal grid"></a>
+          <figcaption><b>Retro</b>Puzzle-magazine nostalgia. Slab headline, three stripes.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/science-vocab-minimal.html"><img src="shots/science-vocab.jpg" width="993" height="1404" loading="lazy" alt="Minimal theme: a plain white page, IBM Plex type, a grey and white grid and one blue accent"></a>
+          <figcaption><b>Minimal</b>Modern and quiet. IBM Plex, hairlines, one blue.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block light" aria-labelledby="alpha-title">
+    <div class="wrap alpha">
+      <div class="duo">
+        <figure><img src="shots/russian-forest.jpg" width="993" height="1404" loading="lazy" alt="A Russian word search about forest animals, with Cyrillic letters and a Russian word list"><figcaption>Cyrillic · lang ru</figcaption></figure>
+        <figure><img src="shots/arabic-fruit-key.jpg" width="993" height="1404" loading="lazy" alt="An Arabic word search answer key where the grid and the page read right to left"><figcaption>Arabic · lang ar</figcaption></figure>
+      </div>
+      <div>
+        <p class="eyebrow" style="color:#2b45d6">Any alphabet</p>
+        <h2 id="alpha-title">Letters from any script, grids that read your way.</h2>
+        <ul>
+          <li><b>Cyrillic, Greek, kana and accented Latin</b> work in crosswords and word searches. Filler letters come from the same alphabet as your words.</li>
+          <li><b>Right-to-left</b> languages (Arabic, Hebrew, Persian, Urdu) flip the page and the grid. Words run the way the reader reads.</li>
+          <li><b>Built-in labels</b> for ten languages: Across, Down, Answer key and Find these words.</li>
+          <li><b>Honest limits.</b> Letters sit alone in each cell, so Arabic letters are not joined. Scripts that stack marks on letters, such as Devanagari and Thai, are not supported.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="block dark" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Install</p>
+        <h2 id="install-title">Pick the way you work.</h2>
+      </div>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/crossword-md
+/plugin install crossword-md@crossword-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/crossword-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/crossword-md render puzzle.json --out puzzle.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. Playwright is optional, for PDF export.</p>
+    </div>
+  </section>
+
+  <section class="block light" aria-labelledby="examples-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Examples</p>
+        <h2 id="examples-title">Seven made-up puzzles to open and print.</h2>
+        <p class="section-lede">The people, books and parties are invented. Each link opens the real page.</p>
+      </div>
+      <ul class="examples">
+        <li><a href="examples/kids-animals-crayon.html">Animal Word Search</a><span>Kids word search · crayon</span></li>
+        <li><a href="examples/wedding-trivia-soiree.html">How Well Do You Know the Couple?</a><span>Wedding crossword · soiree</span></li>
+        <li><a href="examples/science-vocab-minimal.html">Weather and Water</a><span>Classroom crossword · minimal</span></li>
+        <li><a href="examples/holiday-party-retro.html">Holiday Word Search</a><span>Party word search · retro</span></li>
+        <li><a href="examples/book-club-gazette.html">The Harbour Crossword</a><span>Book club crossword · gazette</span></li>
+        <li><a href="examples/russian-forest-minimal.html">Лесные звери</a><span>Cyrillic word search · minimal</span></li>
+        <li><a href="examples/arabic-fruit-gazette.html">ابحث عن الفواكه</a><span>Arabic word search · gazette</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a class="wordmark" href="./" aria-label="crossword-md home"><span class="tiles" aria-hidden="true"><span class="tile">C</span><span class="tile">R</span><span class="tile">O</span><span class="tile">S</span><span class="tile">S</span><span class="tile">W</span><span class="tile">O</span><span class="tile">R</span><span class="tile">D</span><span class="tile pen">M</span><span class="tile pen">D</span></span></a>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/crossword-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
