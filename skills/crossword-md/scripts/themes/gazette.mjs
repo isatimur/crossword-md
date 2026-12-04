@@ -1,15 +1,18 @@
 // Gazette: the Saturday newspaper puzzle. Black ink on white, a ruled masthead,
-// Playfair headline, PT Serif clues, solid black blocks.
+// Playfair headline, PT Serif clues, hatched blocks.
 
 import { highlightCss } from './util.mjs';
 
 const INK = '#111111';
 const RED = '#b3141f';
+// Unused squares are hatched, not solid black. A free-form grid leaves more than half
+// its squares unused, and solid black there swamps the page (and the printer's ink).
+const HATCH = '#b9b6ae';
 
 export default {
   id: 'gazette',
   label: 'Gazette',
-  mood: 'Newspaper classic: ruled masthead, black blocks, serif clues. Crisp on any printer.',
+  mood: 'Newspaper classic: ruled masthead, hatched blocks, serif clues. Crisp on any printer.',
   fonts: [
     'Playfair+Display:ital,wght@0,700;0,900;1,700',
     'PT+Serif:ital,wght@0,400;0,700;1,400',
@@ -25,7 +28,7 @@ export default {
 .theme-gazette .board{margin-top:auto;margin-bottom:auto}
 .theme-gazette .grid{box-shadow:0 0 0 calc(var(--k)*.7mm) ${INK}}
 .theme-gazette .cell.let{background:#fff;box-shadow:inset 0 0 0 calc(var(--k)*.17mm) ${INK}}
-.theme-gazette .cell.blk{background:${INK}}
+.theme-gazette .cell.blk{background:#fff repeating-linear-gradient(135deg,transparent 0 calc(var(--k)*1mm),${HATCH} calc(var(--k)*1mm) calc(var(--k)*1.16mm))}
 .theme-gazette .cell .num{font-family:"PT Sans Narrow","Arial Narrow",sans-serif;font-weight:700}
 .theme-gazette .cell .ch{font-weight:700}
 .theme-gazette .mode-wordsearch .cell .ch,.theme-gazette.mode-wordsearch .cell .ch{font-family:"PT Sans Narrow","Arial Narrow",sans-serif;font-weight:700;font-size:calc(var(--c)*.64)}
